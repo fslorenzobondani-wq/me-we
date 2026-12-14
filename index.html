@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>me = we / me ≠ you, creative manifesto</title>
+<meta name="claude:search" content="Page presenting a personal creative manifesto about artificial intelligence and an experimental 1 minute 45 second looping video with an 18-voice voice-over. Laid out like a poster on a nine-column grid, with the manifesto in Courier set on a diagonal. It holds the text in English and Italian, a scene-by-scene reading, the working method with AI, values and limits, and references. White background, black text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: poster a griglia di 9 colonne con celle numerate, bianco e nero; il video occupa tutta la larghezza, il manifesto scende in diagonale. */
+:root{
+  --bg:#ffffff; --panel:#f3f4f4; --line:#d8dbdc; --ink:#0b0c0d; --mute:#5b6366; --accent:#1d6b70;
+  --mono:"Courier Prime","Courier New",Courier,monospace; --sans:"IBM Plex Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.55}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--mono);font-weight:700;text-wrap:balance;line-height:1.2;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.sheet{max-width:1240px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.big{font-size:clamp(40px,9vw,104px);letter-spacing:-.01em;line-height:1;margin:34px 0 22px;text-wrap:balance}
+.big span{color:var(--mute)}
+.grid.typing .ch{opacity:0}
+.grid.typing .ch.on{opacity:1}
+.tagline{margin:-6px 0 22px;font-family:var(--mono);font-size:clamp(11px,1.35vw,15px);line-height:1.4;text-transform:uppercase;letter-spacing:.03em}
+.hdr{display:grid;grid-template-columns:repeat(7,1fr);gap:0 8px;padding:16px 0 10px;font-family:var(--mono);font-size:11px;line-height:1.35;text-transform:uppercase;letter-spacing:.02em}
+.hdr .n{color:var(--mute);margin-right:6px;white-space:nowrap}
+@media (max-width:760px){.hdr{grid-template-columns:repeat(3,1fr);gap:10px 8px}}
+</style>
+<header class="sheet">
+  <h1 class="big">me = we <span>/ me ≠ you</span></h1>
+  <p class="tagline">Identity/Representation · Stereotypes/Archetypes · Culture/Mainstream · Progress/Technology</p>
+</header>
+
+<style>
+.player{position:relative;background:#000;border:1px solid var(--ink)}
+.player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;border:0;background:#fff;cursor:pointer}
+.cover svg{width:clamp(90px,16vw,200px);height:auto;fill:#000;transition:transform .15s ease}
+.cover:hover svg{transform:scale(1.06)}
+.cover[hidden]{display:none}
+.cap{margin:10px 0 0;font-family:var(--mono);font-size:11px;line-height:1.4;text-transform:uppercase;letter-spacing:.02em;color:var(--mute)}
+</style>
+<section class="sheet" id="video" aria-label="Video">
+  <div class="player">
+    <video id="vid" controls playsinline preload="metadata" loop>
+      <source src="video.mp4" type="video/mp4">
+      Your browser cannot play the video.
+    </video>
+    <button type="button" class="cover" id="cover" aria-label="Play the video">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 8 L24 92 L90 50 Z"/></svg>
+    </button>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:8px;margin:34px 0 4px}
+.tabs button{font-family:var(--mono);font-size:12px;text-transform:uppercase;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:0;padding:5px 12px;cursor:pointer}
+.tabs button[aria-pressed="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.grid{position:relative;display:grid;grid-template-columns:repeat(9,1fr);grid-auto-rows:minmax(74px,auto);column-gap:8px;font-family:var(--mono)}
+.grid[hidden]{display:none}
+.cell{position:relative;z-index:0;padding-top:4px;font-size:11px;line-height:1.2;color:var(--mute);white-space:nowrap;user-select:none}
+.it{position:relative;z-index:1;grid-column:var(--c) / span var(--s);grid-row:var(--r);margin:4px 0 0;font-size:13px;line-height:1.45}
+.it.tags{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.it.b{font-size:clamp(20px,2.4vw,30px);font-weight:700;line-height:1.1;margin-top:2px}
+.it.kw{color:var(--mute);margin-bottom:26px}
+.it.kw b{display:block;font-size:clamp(20px,2.4vw,30px);line-height:1.1;font-weight:700;color:var(--ink);margin:4px 0}
+@media (max-width:760px){
+  .grid{display:block}
+  .cell{display:none}
+  .it{margin:0 0 22px;padding-left:calc((var(--c) - 1) * 4%)}
+  .it.b{font-size:24px}
+}
+</style>
+<section class="sheet" id="manifesto" aria-label="The manifesto">
+  <h2 class="sr">The manifesto</h2>
+<div class="grid" id="g-en" lang="en" data-rows="19">
+  <p class="it n" style="--c:1;--s:4;--r:1">Have you ever thought about the close graphic connection between "Me" and "We"? Just flip the M or the W to get the same meaning.</p>
+  <p class="it b" style="--c:2;--s:3;--r:2">me = we.</p>
+  <p class="it n" style="--c:3;--s:4;--r:3">And have you ever wondered why "you" is you, but also all of you?</p>
+  <p class="it b" style="--c:4;--s:3;--r:4">You = You.</p>
+  <p class="it n" style="--c:5;--s:4;--r:5">Or that She is nothing but:</p>
+  <p class="it b" style="--c:6;--s:3;--r:6">S+He.</p>
+  <p class="it n" style="--c:1;--s:4;--r:7">An algebraic form where one becomes everyone, and yet one is never everyone.</p>
+  <p class="it n" style="--c:2;--s:5;--r:8">We simplify identities by representing them as stereotypes which are nothing but our social twins.<br>We simplify language to pin down who we are, and then who I am.</p>
+  <p class="it n" style="--c:3;--s:4;--r:9">Have you ever thought of social media as a digital mirror?</p>
+  <p class="it kw" style="--c:4;--s:6;--r:10">A mirror of <b>culture/mainstream</b> where we reflect <b>archetypes/stereotypes/identity.</b></p>
+  <p class="it n" style="--c:5;--s:5;--r:11">Have you ever thought of the world as one vast computer code, where everything is governed by an intrinsic coding?</p>
+  <p class="it n" style="--c:1;--s:4;--r:12">Have you ever thought that AI is trying to be a simulation of this world?</p>
+  <p class="it n" style="--c:2;--s:4;--r:13">Have you ever thought about how AI can contain I, and yet not contain me?</p>
+  <p class="it b" style="--c:3;--s:3;--r:14">AI ≠ I</p>
+  <p class="it b" style="--c:4;--s:3;--r:15">I = We</p>
+  <p class="it n" style="--c:5;--s:4;--r:16">Have you ever thought that we are the real black boxes to AI?</p>
+  <p class="it b" style="--c:6;--s:4;--r:17">Indecipherable/Unpredictable</p>
+  <p class="it n" style="--c:3;--s:4;--r:18">Have you ever wondered whether all of this is really progress?</p>
+  <p class="it b" style="--c:4;--s:6;--r:19">I have. me ≠ you.</p>
+</div>
+</section>
+
+<style>
+body{font-family:var(--mono);font-size:13px;line-height:1.55}
+.blk{margin-top:84px}
+.sec-head{display:grid;grid-template-columns:repeat(9,1fr);column-gap:8px;align-items:start;margin:0 0 20px}
+.sec-head h2{grid-column:1 / span 4;font-size:clamp(22px,3vw,34px);line-height:1.1}
+.sec-head p{grid-column:5 / -1;margin:6px 0 0;color:var(--mute);max-width:62ch}
+.rows{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(9,1fr);column-gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.row .k{grid-column:1 / span 3}
+.row .k b{display:block;font-size:14px;line-height:1.3}
+.row .k small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.row .v{grid-column:4 / span 6}
+.row .v p{margin:0 0 6px;max-width:66ch}
+.row .v p.says{color:var(--mute)}
+.strip-wrap{position:relative}
+.strip{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;padding:0 0 6px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%)}
+.strip:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.col{flex:0 0 180px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;scroll-snap-align:start}
+.col img,.col video{display:block;width:180px;height:240px;object-fit:cover;background:var(--panel)}
+.scap{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px;margin-bottom:6px}
+.scap p{margin:0;writing-mode:vertical-rl;transform:rotate(180deg);max-height:210px;font-size:12px;line-height:1.3}
+.scap .t{font-weight:700;font-size:14px}
+.scap .m,.scap .q{color:var(--mute)}
+.nav{position:absolute;right:6px;top:50%;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:var(--mono);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+.nav:hover{border-color:var(--ink)}
+footer.sheet{margin-top:90px;padding:28px 20px 60px;border-top:1px solid var(--line);color:var(--mute);font-size:12px}
+footer.sheet p{margin:0 0 4px}
+@media (max-width:760px){
+  .sec-head{display:block}.sec-head p{margin-top:8px}
+  .row{display:block}.row .k{margin-bottom:6px}
+  .col{flex-basis:150px}.col img,.col video{width:150px;height:200px}
+}
+</style>
+<style>.mos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:stretch}.mc{display:flex;flex-direction:column;gap:10px;min-width:0}.mc .tt{flex:1;display:flex;flex-direction:column;gap:10px}.mc img,.mc video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--panel)}.mc .tx{margin:0;font-size:12px;line-height:1.5}.mc .tx b{font-weight:700}@media (max-width:760px){.mos{grid-template-columns:repeat(2,1fr)}}</style><style>.dash{overflow:hidden;white-space:nowrap;font-family:var(--mono);font-size:13px;line-height:1;color:var(--ink);margin:56px auto 0}</style><div class="sheet"><div class="dash" aria-hidden="true">--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------</div></div>
+<section class="sheet blk" id="scene" style="margin-top:50px">
+<div class="mos"><div class="mc"><div class="tt"><p class="tx">Four themes, <b>one circle</b>.</p><p class="tx">Identity and representation, stereotypes and archetypes, culture and mainstream, progress and technology.</p><p class="tx">Categories are born between people.</p><p class="tx">We simplify them into types, and the types become our <b>social twins</b>.</p><p class="tx">Culture gives them a face and a stage.</p><p class="tx">Technology learns them, amplifies them and gives them back to us, and we shape ourselves on what comes back.</p></div><img src="frames/porta-4.jpg" alt="A man seen from behind in front of a white door in the dark" loading="lazy"><video class="mv" src="clips/specchi-13.mp4" poster="frames/specchi-13.jpg" muted playsinline preload="none" aria-label="The hall of mirrors, the same man repeated"></video></div><div class="mc"><div class="tt"><p class="tx">Everything begins with an <b>upside-down letter</b>.</p><p class="tx">Flip the M and you find the W: <b>me becomes we</b>.</p><p class="tx">One who contains everyone, and is never everyone.</p><p class="tx">It is a <b>threshold</b>: a body in the dark and a door of light.</p><p class="tx">The dark is the mind, and the mind is <b>the black box</b>.</p><p class="tx">The video starts there, and it returns there.</p></div><img src="frames/specchi-19.jpg" alt="Two identical men in profile in the hall of mirrors" loading="lazy"><img src="frames/mani-24.jpg" alt="Two men touch palms" loading="lazy"><video class="mv" src="clips/mani-28.mp4" poster="frames/mani-28.jpg" muted playsinline preload="none" aria-label="Close-up of the joined palms"></video></div><div class="mc"><div class="tt"><p class="tx">The <b>same stereotype</b> multiplies endlessly: an identity that can be worn, copied and passed on to someone else.</p><p class="tx">We recognize each other <b>by category, never by person</b>.</p><p class="tx">A label helps create and define us, and even when we reject it <b>we depend on it</b>, through its opposite.</p></div><img src="frames/mani-31.jpg" alt="The hands open and reveal a room" loading="lazy"><video class="mv" src="clips/tavolo-34.mp4" poster="frames/tavolo-34.jpg" muted playsinline preload="none" aria-label="Two men play Guess Who with phones, masks hanging above"></video><img src="frames/tavolo-36.jpg" alt="The table up close, the mask with my face at the center" loading="lazy"></div><div class="mc"><div class="tt"><p class="tx">Digital society is a mirror that we play like <b>“Guess Who”</b>: guessing who we are, and who we could be, from a list of traits.</p><p class="tx">It leaves us holding a <b>new stereotype</b>.</p><p class="tx">The different voices are the confusion of the multitudes that we absorb: everything we can be, and everything we have already been.</p><p class="tx">It feels like we choose, but the possibilities arrive before us.</p><p class="tx"><b>We choose among them, never the set.</b></p></div><img src="frames/scambio-39.jpg" alt="One man hands the mask to the other" loading="lazy"><video class="mv" src="clips/scambio-42.mp4" poster="frames/scambio-42.jpg" muted playsinline preload="none" aria-label="The two part ways in the room"></video></div><div class="mc"><div class="tt"><p class="tx">And then the loop, which is double.</p><p class="tx">The <b>visual loop</b>: the video ends where it begins, the same door, the same dark, and starts again.</p><p class="tx">Two rounds, no way out.</p><p class="tx">The <b>loop of the questions</b>: have you ever thought, have you ever thought, have you ever thought.</p><p class="tx">The same form, again and again, until we are lost inside it.</p><p class="tx">Answering closes nothing: “I have”, and the question starts again.</p><p class="tx">It is a <b>social habit</b> we all share, the conflict of belonging to something while wanting to be unique, and repeating ourselves systematically to manage it.</p></div><img src="frames/scambio-44.jpg" alt="Each walks toward his own black door" loading="lazy"><video class="mv" src="clips/ritorno-47.mp4" poster="frames/ritorno-47.jpg" muted playsinline preload="none" aria-label="The camera enters the black door"></video></div><div class="mc"><div class="tt"><p class="tx">In this circle, <b>AI is the machine in the middle</b>.</p><p class="tx">It is neither the beginning nor the end, because the first and the last input are ours.</p><p class="tx">For the machine, we are the <b>real black boxes</b>, indecipherable, unpredictable.</p><p class="tx">The text imitates coding: lines that run one after the other, stepping down, with = and ≠ as operators.</p><p class="tx">The manifesto ends with a question, is all of this really progress?, and with an answer that is also a return: <b>“I have. me ≠ you.”</b> And then <b>everything starts again</b>.</p></div><img src="frames/ritorno-50.jpg" alt="The room goes dark" loading="lazy"><img src="frames/ritorno-52.jpg" alt="The man in front of the white door, the beginning again" loading="lazy"></div></div>
+</section>
+<div style="height:90px"></div>
+<script>
+(function(){
+  var vid=document.getElementById('vid'),cover=document.getElementById('cover');
+  function hideCover(){cover.hidden=true}
+  cover.addEventListener('click',function(){
+    hideCover();
+    try{var r=vid.play();if(r&&r.catch)r.catch(function(){})}catch(e){}
+  });
+  vid.addEventListener('play',hideCover);
+  /* manifesto typed in sync with the voices */
+  var T=[1.5,8.5,11.45,14.4,20.4,23.3,27.5,34.7,47.4,51.4,59.3,66.7,72.3,79.0,83.1,85.9,90.6,94.2,100.1];
+  var gr=document.getElementById('g-en'),its=[].slice.call(gr.querySelectorAll('.it')),sp=[],last=[];
+  function wrapNode(n,arr){
+    [].slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){
+        var f=document.createDocumentFragment();
+        c.nodeValue.split('').forEach(function(ch){var e=document.createElement('span');e.className='ch';e.textContent=ch;f.appendChild(e);arr.push(e)});
+        n.replaceChild(f,c);
+      }else if(c.nodeType===1&&c.nodeName!=='BR'){wrapNode(c,arr)}
+    });
+  }
+  its.forEach(function(el,i){var a=[];wrapNode(el,a);sp.push(a);last.push(a.length)});
+  function typeAt(ct){
+    its.forEach(function(el,i){
+      var a=sp[i],n=a.length,gap=(i<T.length-1?T[i+1]:105)-T[i],dur=Math.max(0.4,Math.min(n*0.06,gap-0.3)),k=0;
+      if(ct>=T[i]){k=Math.min(n,Math.ceil((ct-T[i])/dur*n))}
+      if(k===last[i])return;
+      for(var j=0;j<n;j++){a[j].classList.toggle('on',j<k)}
+      last[i]=k;
+    });
+  }
+  var raf=0;
+  function tick(){typeAt(vid.currentTime);raf=requestAnimationFrame(tick)}
+  vid.addEventListener('play',function(){gr.classList.add('typing');last=sp.map(function(){return -1});cancelAnimationFrame(raf);tick()});
+  vid.addEventListener('pause',function(){cancelAnimationFrame(raf)});
+  vid.addEventListener('seeked',function(){if(gr.classList.contains('typing'))typeAt(vid.currentTime)});
+  /* micro clips play for 3 s when they scroll into view */
+  var mv=[].slice.call(document.querySelectorAll('video.mv'));
+  if('IntersectionObserver' in window&&mv.length&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting){try{v.currentTime=0;var r=v.play();if(r&&r.catch)r.catch(function(){})}catch(x){}}
+      else{v.pause()}
+    })},{threshold:0.5});
+    mv.forEach(function(v){io.observe(v)});
+  }
+  var strip=document.getElementById('strip'),nx=document.getElementById('nav-next');
+  if(strip&&nx){nx.addEventListener('click',function(){strip.scrollBy({left:360,behavior:'smooth'})});
+    function chk(){nx.style.display=(strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4)?'none':'flex'}
+    strip.addEventListener('scroll',chk);window.addEventListener('resize',chk);chk();}
+})();
+</script>
+</body>
+</html>
